@@ -25,7 +25,7 @@ public class Cuaderno extends Producto implements Descontable{
 
     //sobre escritura del metodo de detalles
     @Override public String detallesEpecificos(){
-        return numHojas + " hijas, tipo: " + tipoHoja;
+        return numHojas + " hojas, tipo: " + tipoHoja;
     }
 
     //sobre escritura del metodo de descuentos
