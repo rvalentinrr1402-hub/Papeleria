@@ -12,10 +12,11 @@ import java.util.TreeMap;
 
 import examenfinal.ClasesHijas.Cuaderno;
 import examenfinal.ClasesHijas.Lapicero;
+import examenfinal.ClasesHijas.Regla;
 
 public class Papeleria {
     public static void main(String[] args) {
-        // 1. Collection MAP: Inventario indexado por código de producto y ordenado por
+        // 1. Collection MAP: Inventario indexado por código de producto y ordenado
         // automaticamente
         TreeMap<String, Producto> inventario = new TreeMap<>();
 
@@ -34,6 +35,9 @@ public class Papeleria {
         inventario.put("L01", new Lapicero("Bolígrafo Punta Fina", 12.5, 5, "L01", "Azul"));
         inventario.put("L02", new Lapicero("Bolígrafo 0.7 mm", 12.5, 5, "L02", "Negro"));
         inventario.put("L03", new Lapicero("Bolígrafo Punta Fina", 12.5, 5, "L03", "Rojo"));
+        inventario.put("R01", new Regla("Regla", 15.0, 50, "R01", "Metal"));
+        inventario.put("R02", new Regla("Escuadra", 25.0, 75, "R02", "Plastico"));
+        inventario.put("R03", new Regla("Transportado", 10.0, 10, "R03", "madera"));
 
         // prueva de creacion
         try {
@@ -51,6 +55,7 @@ public class Papeleria {
 
         categorias.add("Escritura");
         categorias.add("Cuadernos");
+        categorias.add("Medicion");
         categorias.add("Escritura"); // Ignorado por el Set
 
         Scanner sc = new Scanner(System.in);
@@ -61,7 +66,7 @@ public class Papeleria {
             System.out.println("Categorías: " + categorias);
             System.out.println("1. Ver inventario");
             System.out.println("2. Realizar venta");
-            System.out.println("3. Ver productos con descuento");
+            System.out.println("3. Ver producto con descuento");
             System.out.println("4. Ver historial de ventas");
             System.out.println("5. Salir");
             System.out.print("Elige una opción: ");
@@ -74,9 +79,13 @@ public class Papeleria {
                 switch (opcion) {
                     case 1: // ver inventario
                         System.out.println("\n--- INVENTARIO ---");
-                        for (Producto p : inventario.values()) {
-                            // Polimorfismo en tiempo de ejecución al llamar a toString()
-                            System.out.println(p);
+                        if (inventario.isEmpty()) {
+                            System.out.println("El inventario esta vacio.");
+                        } else {
+                            for (Producto p : inventario.values()) {
+                                // Polimorfismo al llamar a toString()
+                                System.out.println(p);
+                            }
                         }
                         break;
 
@@ -106,17 +115,17 @@ public class Papeleria {
                         System.out.println("¡Venta exitosa! " + registro);
                         break;
 
-                    case 3: // ver con descuento
-                        System.out.println("\n--- PRECIOS CON 15% DE DESCUENTO (Interfaz Descontable) ---");
-                        for (Producto p : inventario.values()) {
-                            if (p instanceof Descontable) { // solo si la clase implementa Descontable
-                                Descontable itemConDescuento = (Descontable) p;
-                                System.out.println(p.getNombre() + " -> Precio con descuento: $"
-                                        + itemConDescuento.calcularDescuento(15));
-                            }
+                    case 3: // ver producot con descuento
+                        System.out.print("Ingresa el código del producto para aplicar descuento (ej. C01, P01): ");
+                        codigo = sc.nextLine().toUpperCase();
+                        Producto itemdescuento = inventario.get(codigo);
+                        if (itemdescuento instanceof Descontable) {
+                            Descontable itemConDescuento = (Descontable) itemdescuento;
+                            System.out.println(itemdescuento.getNombre() + " -> Precio con descuento: $" + itemConDescuento.calcularDescuento(15));
+                        }else{
+                            System.out.println("El objeto no existe o no se le puede aplicar el descuento");
                         }
                         break;
-
                     case 4: // historial de ventas
                         System.out.println("\n--- HISTORIAL DE VENTAS ---");
                         if (historialVentas.isEmpty()) {
